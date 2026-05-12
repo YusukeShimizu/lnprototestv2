@@ -1,0 +1,1525 @@
+{
+  "schema_version": 1,
+  "bolt": "02-peer-protocol",
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "source_file": "02-peer-protocol.md",
+  "messages": [
+    {
+      "name": "tx_add_input",
+      "type": 66,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "serial_id",
+          "wire": "u64"
+        },
+        {
+          "name": "prevtx",
+          "wire": "bytevec",
+          "length": "prevtx_len",
+          "default": ""
+        },
+        {
+          "name": "prevtx_vout",
+          "wire": "u32"
+        },
+        {
+          "name": "sequence",
+          "wire": "u32"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "tx_add_input_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "tx_add_output",
+      "type": 67,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "serial_id",
+          "wire": "u64"
+        },
+        {
+          "name": "sats",
+          "wire": "u64"
+        },
+        {
+          "name": "script",
+          "wire": "bytevec",
+          "length": "scriptlen",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "tx_remove_input",
+      "type": 68,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "serial_id",
+          "wire": "u64"
+        }
+      ]
+    },
+    {
+      "name": "tx_remove_output",
+      "type": 69,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "serial_id",
+          "wire": "u64"
+        }
+      ]
+    },
+    {
+      "name": "tx_complete",
+      "type": 70,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "tx_signatures",
+      "type": 71,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "txid",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        },
+        {
+          "name": "num_witnesses",
+          "wire": "u16"
+        },
+        {
+          "name": "witnesses",
+          "wire": "opaque_bytes",
+          "source_type": "witness",
+          "count": "num_witnesses",
+          "consume": "remaining"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "tx_signatures_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "tx_init_rbf",
+      "type": 72,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "locktime",
+          "wire": "u32"
+        },
+        {
+          "name": "feerate",
+          "wire": "u32"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "tx_init_rbf_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "tx_ack_rbf",
+      "type": 73,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "tx_ack_rbf_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "tx_abort",
+      "type": 74,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "data",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "open_channel",
+      "type": 32,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "temporary_channel_id",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "funding_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "push_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "dust_limit_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "max_htlc_value_in_flight_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "channel_reserve_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "htlc_minimum_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "feerate_per_kw",
+          "wire": "u32"
+        },
+        {
+          "name": "to_self_delay",
+          "wire": "u16"
+        },
+        {
+          "name": "max_accepted_htlcs",
+          "wire": "u16"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "revocation_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "delayed_payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "htlc_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "first_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "channel_flags",
+          "wire": "bytes",
+          "length": 1
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "open_channel_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "accept_channel",
+      "type": 33,
+      "fields": [
+        {
+          "name": "temporary_channel_id",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "dust_limit_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "max_htlc_value_in_flight_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "channel_reserve_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "htlc_minimum_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "minimum_depth",
+          "wire": "u32"
+        },
+        {
+          "name": "to_self_delay",
+          "wire": "u16"
+        },
+        {
+          "name": "max_accepted_htlcs",
+          "wire": "u16"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "revocation_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "delayed_payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "htlc_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "first_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "accept_channel_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "funding_created",
+      "type": 34,
+      "fields": [
+        {
+          "name": "temporary_channel_id",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "funding_txid",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        },
+        {
+          "name": "funding_output_index",
+          "wire": "u16"
+        },
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        }
+      ]
+    },
+    {
+      "name": "funding_signed",
+      "type": 35,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        }
+      ]
+    },
+    {
+      "name": "channel_ready",
+      "type": 36,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "second_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "channel_ready_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "open_channel2",
+      "type": 64,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "temporary_channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "funding_feerate_perkw",
+          "wire": "u32"
+        },
+        {
+          "name": "commitment_feerate_perkw",
+          "wire": "u32"
+        },
+        {
+          "name": "funding_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "dust_limit_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "max_htlc_value_in_flight_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "htlc_minimum_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "to_self_delay",
+          "wire": "u16"
+        },
+        {
+          "name": "max_accepted_htlcs",
+          "wire": "u16"
+        },
+        {
+          "name": "locktime",
+          "wire": "u32"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "revocation_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "delayed_payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "htlc_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "first_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "second_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "channel_flags",
+          "wire": "bytes",
+          "length": 1
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "opening_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "accept_channel2",
+      "type": 65,
+      "fields": [
+        {
+          "name": "temporary_channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "funding_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "dust_limit_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "max_htlc_value_in_flight_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "htlc_minimum_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "minimum_depth",
+          "wire": "u32"
+        },
+        {
+          "name": "to_self_delay",
+          "wire": "u16"
+        },
+        {
+          "name": "max_accepted_htlcs",
+          "wire": "u16"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "revocation_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "delayed_payment_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "htlc_basepoint",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "first_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "second_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "accept_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "stfu",
+      "type": 2,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "initiator",
+          "wire": "u8"
+        }
+      ]
+    },
+    {
+      "name": "splice_init",
+      "type": 80,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "funding_contribution_satoshis",
+          "wire": "s64"
+        },
+        {
+          "name": "funding_feerate_perkw",
+          "wire": "u32"
+        },
+        {
+          "name": "locktime",
+          "wire": "u32"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "splice_init_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "splice_ack",
+      "type": 81,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "funding_contribution_satoshis",
+          "wire": "s64"
+        },
+        {
+          "name": "funding_pubkey",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "splice_ack_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "splice_locked",
+      "type": 77,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "splice_txid",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "shutdown",
+      "type": 38,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "scriptpubkey",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "closing_complete",
+      "type": 40,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "closer_scriptpubkey",
+          "wire": "bytevec",
+          "length": "closer_scriptpubkey_len",
+          "default": ""
+        },
+        {
+          "name": "closee_scriptpubkey",
+          "wire": "bytevec",
+          "length": "closee_scriptpubkey_len",
+          "default": ""
+        },
+        {
+          "name": "fee_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "locktime",
+          "wire": "u32"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "closing_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "closing_sig",
+      "type": 41,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "closer_scriptpubkey",
+          "wire": "bytevec",
+          "length": "closer_scriptpubkey_len",
+          "default": ""
+        },
+        {
+          "name": "closee_scriptpubkey",
+          "wire": "bytevec",
+          "length": "closee_scriptpubkey_len",
+          "default": ""
+        },
+        {
+          "name": "fee_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "locktime",
+          "wire": "u32"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "closing_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "closing_signed",
+      "type": 39,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "fee_satoshis",
+          "wire": "u64"
+        },
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "closing_signed_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "update_add_htlc",
+      "type": 128,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "id",
+          "wire": "u64"
+        },
+        {
+          "name": "amount_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "payment_hash",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        },
+        {
+          "name": "cltv_expiry",
+          "wire": "u32"
+        },
+        {
+          "name": "onion_routing_packet",
+          "wire": "bytes",
+          "length": 1366
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "update_add_htlc_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "update_fulfill_htlc",
+      "type": 130,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "id",
+          "wire": "u64"
+        },
+        {
+          "name": "payment_preimage",
+          "wire": "bytes",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "update_fail_htlc",
+      "type": 131,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "id",
+          "wire": "u64"
+        },
+        {
+          "name": "reason",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "update_fail_malformed_htlc",
+      "type": 135,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "id",
+          "wire": "u64"
+        },
+        {
+          "name": "sha256_of_onion",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        },
+        {
+          "name": "failure_code",
+          "wire": "u16"
+        }
+      ]
+    },
+    {
+      "name": "start_batch",
+      "type": 127,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "batch_size",
+          "wire": "u16"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "start_batch_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "commitment_signed",
+      "type": 132,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "num_htlcs",
+          "wire": "u16"
+        },
+        {
+          "name": "htlc_signature",
+          "wire": "fixed_vector",
+          "source_type": "signature",
+          "count": "num_htlcs",
+          "item_length": 64
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "commitment_signed_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "revoke_and_ack",
+      "type": 133,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "per_commitment_secret",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "next_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        }
+      ]
+    },
+    {
+      "name": "update_fee",
+      "type": 134,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "feerate_per_kw",
+          "wire": "u32"
+        }
+      ]
+    },
+    {
+      "name": "channel_reestablish",
+      "type": 136,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "next_commitment_number",
+          "wire": "u64"
+        },
+        {
+          "name": "next_revocation_number",
+          "wire": "u64"
+        },
+        {
+          "name": "your_last_per_commitment_secret",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "my_current_per_commitment_point",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "channel_reestablish_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "tlv_streams": [
+    {
+      "name": "tx_add_input_tlvs",
+      "types": [
+        {
+          "name": "shared_input_txid",
+          "type": 0,
+          "fields": [
+            {
+              "name": "funding_txid",
+              "wire": "bytes",
+              "source_type": "sha256",
+              "length": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tx_signatures_tlvs",
+      "types": [
+        {
+          "name": "shared_input_signature",
+          "type": 0,
+          "fields": [
+            {
+              "name": "signature",
+              "wire": "bytes",
+              "source_type": "signature",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tx_init_rbf_tlvs",
+      "types": [
+        {
+          "name": "funding_output_contribution",
+          "type": 0,
+          "fields": [
+            {
+              "name": "satoshis",
+              "wire": "s64"
+            }
+          ]
+        },
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "tx_ack_rbf_tlvs",
+      "types": [
+        {
+          "name": "funding_output_contribution",
+          "type": 0,
+          "fields": [
+            {
+              "name": "satoshis",
+              "wire": "s64"
+            }
+          ]
+        },
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "open_channel_tlvs",
+      "types": [
+        {
+          "name": "upfront_shutdown_script",
+          "type": 0,
+          "fields": [
+            {
+              "name": "shutdown_scriptpubkey",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "channel_type",
+          "type": 1,
+          "fields": [
+            {
+              "name": "type",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "accept_channel_tlvs",
+      "types": [
+        {
+          "name": "upfront_shutdown_script",
+          "type": 0,
+          "fields": [
+            {
+              "name": "shutdown_scriptpubkey",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "channel_type",
+          "type": 1,
+          "fields": [
+            {
+              "name": "type",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel_ready_tlvs",
+      "types": [
+        {
+          "name": "short_channel_id",
+          "type": 1,
+          "fields": [
+            {
+              "name": "alias",
+              "wire": "bytes",
+              "source_type": "short_channel_id",
+              "length": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opening_tlvs",
+      "types": [
+        {
+          "name": "upfront_shutdown_script",
+          "type": 0,
+          "fields": [
+            {
+              "name": "shutdown_scriptpubkey",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "channel_type",
+          "type": 1,
+          "fields": [
+            {
+              "name": "type",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "accept_tlvs",
+      "types": [
+        {
+          "name": "upfront_shutdown_script",
+          "type": 0,
+          "fields": [
+            {
+              "name": "shutdown_scriptpubkey",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "channel_type",
+          "type": 1,
+          "fields": [
+            {
+              "name": "type",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "splice_init_tlvs",
+      "types": [
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "splice_ack_tlvs",
+      "types": [
+        {
+          "name": "require_confirmed_inputs",
+          "type": 2,
+          "fields": []
+        }
+      ]
+    },
+    {
+      "name": "closing_tlvs",
+      "types": [
+        {
+          "name": "closer_output_only",
+          "type": 1,
+          "fields": [
+            {
+              "name": "sig",
+              "wire": "bytes",
+              "source_type": "signature",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "name": "closee_output_only",
+          "type": 2,
+          "fields": [
+            {
+              "name": "sig",
+              "wire": "bytes",
+              "source_type": "signature",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "name": "closer_and_closee_outputs",
+          "type": 3,
+          "fields": [
+            {
+              "name": "sig",
+              "wire": "bytes",
+              "source_type": "signature",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "closing_signed_tlvs",
+      "types": [
+        {
+          "name": "fee_range",
+          "type": 1,
+          "fields": [
+            {
+              "name": "min_fee_satoshis",
+              "wire": "u64"
+            },
+            {
+              "name": "max_fee_satoshis",
+              "wire": "u64"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "update_add_htlc_tlvs",
+      "types": [
+        {
+          "name": "blinded_path",
+          "type": 0,
+          "fields": [
+            {
+              "name": "path_key",
+              "wire": "bytes",
+              "source_type": "point",
+              "length": 33
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "start_batch_tlvs",
+      "types": [
+        {
+          "name": "message_type",
+          "type": 1,
+          "fields": [
+            {
+              "name": "message_type",
+              "wire": "u16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "commitment_signed_tlvs",
+      "types": [
+        {
+          "name": "funding_txid",
+          "type": 1,
+          "fields": [
+            {
+              "name": "funding_txid",
+              "wire": "bytes",
+              "source_type": "sha256",
+              "length": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "channel_reestablish_tlvs",
+      "types": [
+        {
+          "name": "next_funding",
+          "type": 1,
+          "fields": [
+            {
+              "name": "next_funding_txid",
+              "wire": "bytes",
+              "source_type": "sha256",
+              "length": 32
+            },
+            {
+              "name": "retransmit_flags",
+              "wire": "bytes",
+              "length": 1
+            }
+          ]
+        },
+        {
+          "name": "my_current_funding_locked",
+          "type": 5,
+          "fields": [
+            {
+              "name": "my_current_funding_locked_txid",
+              "wire": "bytes",
+              "source_type": "sha256",
+              "length": 32
+            },
+            {
+              "name": "retransmit_flags",
+              "wire": "bytes",
+              "length": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

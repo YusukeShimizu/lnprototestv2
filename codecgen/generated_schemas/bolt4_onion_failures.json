@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "bolt": "04-onion-routing",
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "source_file": "04-onion-routing.md",
+  "messages": [
+    {
+      "name": "temporary_node_failure",
+      "type": 8194,
+      "fields": []
+    },
+    {
+      "name": "permanent_node_failure",
+      "type": 24578,
+      "fields": []
+    },
+    {
+      "name": "required_node_feature_missing",
+      "type": 24579,
+      "fields": []
+    },
+    {
+      "name": "invalid_onion_version",
+      "type": 49156,
+      "fields": [
+        {
+          "name": "sha256_of_onion",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "invalid_onion_hmac",
+      "type": 49157,
+      "fields": [
+        {
+          "name": "sha256_of_onion",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "invalid_onion_key",
+      "type": 49158,
+      "fields": [
+        {
+          "name": "sha256_of_onion",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "temporary_channel_failure",
+      "type": 4103,
+      "fields": [
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "permanent_channel_failure",
+      "type": 16392,
+      "fields": []
+    },
+    {
+      "name": "required_channel_feature_missing",
+      "type": 16393,
+      "fields": []
+    },
+    {
+      "name": "unknown_next_peer",
+      "type": 16394,
+      "fields": []
+    },
+    {
+      "name": "amount_below_minimum",
+      "type": 4107,
+      "fields": [
+        {
+          "name": "htlc_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "fee_insufficient",
+      "type": 4108,
+      "fields": [
+        {
+          "name": "htlc_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "incorrect_cltv_expiry",
+      "type": 4109,
+      "fields": [
+        {
+          "name": "cltv_expiry",
+          "wire": "u32"
+        },
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "expiry_too_soon",
+      "type": 4110,
+      "fields": [
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "incorrect_or_unknown_payment_details",
+      "type": 16399,
+      "fields": [
+        {
+          "name": "htlc_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "height",
+          "wire": "u32"
+        }
+      ]
+    },
+    {
+      "name": "final_incorrect_cltv_expiry",
+      "type": 18,
+      "fields": [
+        {
+          "name": "cltv_expiry",
+          "wire": "u32"
+        }
+      ]
+    },
+    {
+      "name": "final_incorrect_htlc_amount",
+      "type": 19,
+      "fields": [
+        {
+          "name": "incoming_htlc_amt",
+          "wire": "u64"
+        }
+      ]
+    },
+    {
+      "name": "channel_disabled",
+      "type": 4116,
+      "fields": [
+        {
+          "name": "disabled_flags",
+          "wire": "u16"
+        },
+        {
+          "name": "channel_update",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "expiry_too_far",
+      "type": 21,
+      "fields": []
+    },
+    {
+      "name": "invalid_onion_payload",
+      "type": 16406,
+      "fields": [
+        {
+          "name": "type",
+          "wire": "bigsize"
+        },
+        {
+          "name": "offset",
+          "wire": "u16"
+        }
+      ]
+    },
+    {
+      "name": "mpp_timeout",
+      "type": 23,
+      "fields": []
+    },
+    {
+      "name": "invalid_onion_blinding",
+      "type": 49176,
+      "fields": [
+        {
+          "name": "sha256_of_onion",
+          "wire": "bytes",
+          "source_type": "sha256",
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "onion_message",
+      "type": 513,
+      "fields": [
+        {
+          "name": "path_key",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "onion_message_packet",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "tlv_streams": []
+}

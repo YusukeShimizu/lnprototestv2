@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "bolt": "01-messaging",
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "source_file": "01-messaging.md",
+  "messages": [
+    {
+      "name": "init",
+      "type": 16,
+      "fields": [
+        {
+          "name": "globalfeatures",
+          "wire": "bytevec",
+          "length": "gflen",
+          "default": ""
+        },
+        {
+          "name": "features",
+          "wire": "bytevec",
+          "length": "flen",
+          "default": ""
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "init_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "error",
+      "type": 17,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "data",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "warning",
+      "type": 1,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "data",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "ping",
+      "type": 18,
+      "fields": [
+        {
+          "name": "num_pong_bytes",
+          "wire": "u16"
+        },
+        {
+          "name": "ignored",
+          "wire": "bytevec",
+          "length": "byteslen",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "pong",
+      "type": 19,
+      "fields": [
+        {
+          "name": "ignored",
+          "wire": "bytevec",
+          "length": "byteslen",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "peer_storage",
+      "type": 7,
+      "fields": [
+        {
+          "name": "blob",
+          "wire": "bytevec",
+          "length": "length",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "peer_storage_retrieval",
+      "type": 9,
+      "fields": [
+        {
+          "name": "blob",
+          "wire": "bytevec",
+          "length": "length",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "tlv_streams": [
+    {
+      "name": "init_tlvs",
+      "types": [
+        {
+          "name": "networks",
+          "type": 1,
+          "fields": [
+            {
+              "name": "chains",
+              "wire": "vector",
+              "item_type": "chain_hash",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "remote_addr",
+          "type": 3,
+          "fields": [
+            {
+              "name": "data",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

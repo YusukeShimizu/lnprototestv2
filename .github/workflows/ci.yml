@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: quality and live runners
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+
+      - name: Bootstrap environment
+        run: nix develop --command just bootstrap
+
+      - name: Run quality gates
+        run: nix develop --command just ci
+
+      - name: Run Core Lightning live suite
+        run: nix develop --command just live-cln
+
+      - name: Run LDK sample live suite
+        run: nix develop --command just live-ldk
+
+      - name: Upload live runner logs
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: live-runner-logs
+          if-no-files-found: ignore
+          include-hidden-files: true
+          retention-days: 7
+          path: |
+            /tmp/pytest-of-*/*/*/bitcoin/bitcoind.stderr
+            /tmp/pytest-of-*/*/*/bitcoin/regtest/debug.log
+            /tmp/pytest-of-*/*/*/lightning/lightningd.stderr
+            /tmp/pytest-of-*/*/*/lightning/log
+            /tmp/pytest-of-*/*/*/ldk/ldk-sample.stderr
+            /tmp/pytest-of-*/*/*/ldk/.ldk/logs/logs.txt

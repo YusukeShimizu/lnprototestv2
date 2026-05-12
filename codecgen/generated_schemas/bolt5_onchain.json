@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "bolt": "05-onchain",
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "source_file": "05-onchain.md",
+  "messages": [],
+  "tlv_streams": []
+}

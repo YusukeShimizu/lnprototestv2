@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/lnptv2-bolt8-transport", "crates/lnptv2-primitive"]
+resolver = "2"

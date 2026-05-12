@@ -1,0 +1,17 @@
+.direnv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.vscode/
+__pycache__/
+*.egg-info/
+*.pyc
+.env
+.env.*
+.envrc.local
+.vscode/*.local.env
+.cache/
+dist/
+result
+target/

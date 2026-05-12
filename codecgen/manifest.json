@@ -1,0 +1,92 @@
+{
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "bolts": [
+    {
+      "bolt": "00-introduction",
+      "source_file": "00-introduction.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt0_introduction.json",
+      "module": null
+    },
+    {
+      "bolt": "01-messaging",
+      "source_file": "01-messaging.md",
+      "namespace": "lightning_message",
+      "schema": "codecgen/generated_schemas/bolt1_messages.json",
+      "module": "src/lnprototestv2/codecs/generated/bolt1.py"
+    },
+    {
+      "bolt": "02-peer-protocol",
+      "source_file": "02-peer-protocol.md",
+      "namespace": "lightning_message",
+      "schema": "codecgen/generated_schemas/bolt2_messages.json",
+      "module": "src/lnprototestv2/codecs/generated/bolt2.py"
+    },
+    {
+      "bolt": "03-transactions",
+      "source_file": "03-transactions.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt3_transactions.json",
+      "module": null
+    },
+    {
+      "bolt": "04-onion-routing",
+      "source_file": "04-onion-routing.md",
+      "namespace": "onion_failure",
+      "schema": "codecgen/generated_schemas/bolt4_onion_failures.json",
+      "module": "src/lnprototestv2/codecs/generated/bolt4.py"
+    },
+    {
+      "bolt": "05-onchain",
+      "source_file": "05-onchain.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt5_onchain.json",
+      "module": null
+    },
+    {
+      "bolt": "07-routing-gossip",
+      "source_file": "07-routing-gossip.md",
+      "namespace": "lightning_message",
+      "schema": "codecgen/generated_schemas/bolt7_messages.json",
+      "module": "src/lnprototestv2/codecs/generated/bolt7.py"
+    },
+    {
+      "bolt": "08-transport",
+      "source_file": "08-transport.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt8_transport.json",
+      "module": null
+    },
+    {
+      "bolt": "09-features",
+      "source_file": "09-features.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt9_features.json",
+      "module": null
+    },
+    {
+      "bolt": "10-dns-bootstrap",
+      "source_file": "10-dns-bootstrap.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt10_dns_bootstrap.json",
+      "module": null
+    },
+    {
+      "bolt": "11-payment-encoding",
+      "source_file": "11-payment-encoding.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt11_payment_encoding.json",
+      "module": null
+    },
+    {
+      "bolt": "12-offer-encoding",
+      "source_file": "12-offer-encoding.md",
+      "namespace": "no_messages",
+      "schema": "codecgen/generated_schemas/bolt12_offer_encoding.json",
+      "module": null
+    }
+  ],
+  "registry": "src/lnprototestv2/codecs/generated/registry.py"
+}
+

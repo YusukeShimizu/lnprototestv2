@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "bolt": "07-routing-gossip",
+  "source_repo": "https://github.com/lightning/bolts.git",
+  "source_revision": "a3772650d8ebc06acf457fcadf97968ebfc4dfff",
+  "source_file": "07-routing-gossip.md",
+  "messages": [
+    {
+      "name": "announcement_signatures",
+      "type": 259,
+      "fields": [
+        {
+          "name": "channel_id",
+          "wire": "bytes",
+          "source_type": "channel_id",
+          "length": 32
+        },
+        {
+          "name": "short_channel_id",
+          "wire": "bytes",
+          "source_type": "short_channel_id",
+          "length": 8
+        },
+        {
+          "name": "node_signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "bitcoin_signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        }
+      ]
+    },
+    {
+      "name": "channel_announcement",
+      "type": 256,
+      "fields": [
+        {
+          "name": "node_signature_1",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "node_signature_2",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "bitcoin_signature_1",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "bitcoin_signature_2",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "features",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        },
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "short_channel_id",
+          "wire": "bytes",
+          "source_type": "short_channel_id",
+          "length": 8
+        },
+        {
+          "name": "node_id_1",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "node_id_2",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "bitcoin_key_1",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "bitcoin_key_2",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        }
+      ]
+    },
+    {
+      "name": "node_announcement",
+      "type": 257,
+      "fields": [
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "features",
+          "wire": "bytevec",
+          "length": "flen",
+          "default": ""
+        },
+        {
+          "name": "timestamp",
+          "wire": "u32"
+        },
+        {
+          "name": "node_id",
+          "wire": "bytes",
+          "source_type": "point",
+          "length": 33
+        },
+        {
+          "name": "rgb_color",
+          "wire": "bytes",
+          "length": 3
+        },
+        {
+          "name": "alias",
+          "wire": "bytes",
+          "length": 32
+        },
+        {
+          "name": "addresses",
+          "wire": "bytevec",
+          "length": "addrlen",
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "channel_update",
+      "type": 258,
+      "fields": [
+        {
+          "name": "signature",
+          "wire": "bytes",
+          "source_type": "signature",
+          "length": 64
+        },
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "short_channel_id",
+          "wire": "bytes",
+          "source_type": "short_channel_id",
+          "length": 8
+        },
+        {
+          "name": "timestamp",
+          "wire": "u32"
+        },
+        {
+          "name": "message_flags",
+          "wire": "bytes",
+          "length": 1
+        },
+        {
+          "name": "channel_flags",
+          "wire": "bytes",
+          "length": 1
+        },
+        {
+          "name": "cltv_expiry_delta",
+          "wire": "u16"
+        },
+        {
+          "name": "htlc_minimum_msat",
+          "wire": "u64"
+        },
+        {
+          "name": "fee_base_msat",
+          "wire": "u32"
+        },
+        {
+          "name": "fee_proportional_millionths",
+          "wire": "u32"
+        },
+        {
+          "name": "htlc_maximum_msat",
+          "wire": "u64"
+        }
+      ]
+    },
+    {
+      "name": "query_short_channel_ids",
+      "type": 261,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "encoded_short_ids",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "query_short_channel_ids_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "reply_short_channel_ids_end",
+      "type": 262,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "full_information",
+          "wire": "bytes",
+          "length": 1
+        }
+      ]
+    },
+    {
+      "name": "query_channel_range",
+      "type": 263,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "first_blocknum",
+          "wire": "u32"
+        },
+        {
+          "name": "number_of_blocks",
+          "wire": "u32"
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "query_channel_range_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "reply_channel_range",
+      "type": 264,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "first_blocknum",
+          "wire": "u32"
+        },
+        {
+          "name": "number_of_blocks",
+          "wire": "u32"
+        },
+        {
+          "name": "sync_complete",
+          "wire": "bytes",
+          "length": 1
+        },
+        {
+          "name": "encoded_short_ids",
+          "wire": "bytevec",
+          "length": "len",
+          "default": ""
+        },
+        {
+          "name": "tlvs",
+          "wire": "tlv_stream",
+          "stream": "reply_channel_range_tlvs",
+          "optional": true,
+          "default": ""
+        }
+      ]
+    },
+    {
+      "name": "gossip_timestamp_filter",
+      "type": 265,
+      "fields": [
+        {
+          "name": "chain_hash",
+          "wire": "bytes",
+          "source_type": "chain_hash",
+          "length": 32
+        },
+        {
+          "name": "first_timestamp",
+          "wire": "u32"
+        },
+        {
+          "name": "timestamp_range",
+          "wire": "u32"
+        }
+      ]
+    }
+  ],
+  "tlv_streams": [
+    {
+      "name": "query_short_channel_ids_tlvs",
+      "types": [
+        {
+          "name": "query_flags",
+          "type": 1,
+          "fields": [
+            {
+              "name": "encoding_type",
+              "wire": "bytes",
+              "length": 1
+            },
+            {
+              "name": "encoded_query_flags",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "query_channel_range_tlvs",
+      "types": [
+        {
+          "name": "query_option",
+          "type": 1,
+          "fields": [
+            {
+              "name": "query_option_flags",
+              "wire": "bigsize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reply_channel_range_tlvs",
+      "types": [
+        {
+          "name": "timestamps_tlv",
+          "type": 1,
+          "fields": [
+            {
+              "name": "encoding_type",
+              "wire": "bytes",
+              "length": 1
+            },
+            {
+              "name": "encoded_timestamps",
+              "wire": "vector",
+              "item_type": "byte",
+              "count": "..."
+            }
+          ]
+        },
+        {
+          "name": "checksums_tlv",
+          "type": 3,
+          "fields": [
+            {
+              "name": "checksums",
+              "wire": "vector",
+              "item_type": "channel_update_checksums",
+              "count": "..."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
